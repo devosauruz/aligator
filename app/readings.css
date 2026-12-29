@@ -1,0 +1,63 @@
+.readings-panel {
+  container-type:inline-size;position:relative;
+  margin-top:16px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+.readings-panel summary {display:flex;align-items:center;gap:6px;min-height:38px;width:fit-content}
+.readings-panel summary::-webkit-details-marker {display:none}
+.readings-panel summary svg {transition:transform .15s ease-out}
+.readings-panel[open] summary svg {transform:rotate(90deg)}
+.readings-range {
+  margin-left:8px;color:var(--muted);font-size:var(--caption);font-weight:400;white-space:nowrap;
+}
+.readings {
+  margin-top:10px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.readings-toolbar,.readings-pager,.page-number {
+  display:flex;align-items:center;gap:8px;
+}
+.readings-toolbar {justify-content:space-between;padding:10px 14px}
+.readings-pager {font-size:var(--caption);justify-content:center;gap:14px}
+.readings-pager>.secondary {
+  min-width:36px;padding:6px 10px;font-size:inherit;gap:2px;
+}
+.readings-pager>.secondary:first-child svg {transform:rotate(180deg)}
+.page-number {color:var(--muted);white-space:nowrap}
+.page-number .select-trigger {min-width:56px;gap:6px;padding:4px 8px;font-size:var(--label)}
+.page-number .select-trigger:hover {background:var(--hover)}
+.readings table {font-size:15px}
+.readings :is(th,td) {padding:7px 14px}
+.readings th {background:var(--raised);font-size:var(--caption)}
+.readings table {table-layout:fixed}
+.readings th:first-child {width:34%}
+.readings th:not(:first-child) {width:22%}
+@container (min-width:720px) {
+  .readings-toolbar {position:absolute;top:12px;right:0;padding:0;gap:18px}
+}
+.readings :is(th,td):not(:first-child) {text-align:right}
+.readings-date {display:inline-block;min-width:7ch;color:var(--muted)}
+.missing-reading {color:var(--muted)}
+@container (max-width:480px) {
+  .readings-toolbar {justify-content:center;padding:9px 4px}
+  .readings-toolbar small {display:none}
+  .readings-toolbar:not(:has(.readings-pager)) {display:none}
+  .readings-pager {gap:10px}
+  .readings table {font-size:var(--caption)}
+  .readings :is(th,td) {padding:7px 6px}
+  .readings-date {display:block;min-width:0}
+  .readings th:nth-child(3) {width:26%}
+  .readings th:first-child {width:30%}
+}
+@container (max-width:360px) {
+  .readings th:first-child span {display:none}
+  .readings-range {margin-left:3px}
+  .readings-pager>.secondary {padding:6px}
+  .readings-pager>.secondary span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .readings :is(th,td) {padding:5px 3px}
+  .readings :is(th,td):first-child {padding-left:6px}
+  .readings :is(th,td):last-child {padding-right:6px}
+}

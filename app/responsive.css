@@ -1,0 +1,147 @@
+@media(max-width:1180px) {
+  :root {--gutter:30px;--gap:20px;--inset:19px}
+  .feed .tabs button {padding-inline:7px}
+  .panel-header .tabs {gap:0}
+  .panel-header .tabs button {padding-inline:8px}
+  .project-card {grid-template-columns:minmax(0,1.2fr) 90px 1fr 1fr minmax(142px,1.1fr) auto;gap:10px}
+  .project-size {display:none}
+  .panel .tabs button {font-size:var(--caption)}
+}
+@media(max-width:1060px) {
+  main {padding-top:44px}
+  .dashboard {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feed {grid-column:1/-1;contain:none}
+  .feed .tabs {justify-content:flex-start;gap:8px;margin:0}
+  .feed .tabs button {padding-inline:12px}
+  .event-list {height:auto;max-height:390px;flex:auto}
+  .project-card {grid-template-columns:minmax(0,1.2fr) 100px 1fr minmax(144px,1.1fr) auto}
+  .project-card .recovery {grid-column:2;grid-row:2}
+  .project-card .project-head,.project-card .project-result,.project-card .run-inspector,.project-card .icon-only {grid-row:1/3}
+  .project-card .badge {align-self:end}
+  .project-card .project-result {grid-column:3}
+  .project-card .run-inspector {grid-column:4}
+  .project-card .icon-only {grid-column:5}
+  .table-card td,.table-card th {padding-inline:12px}
+  .table-card .row-button span {max-width:19vw}
+}
+@media(max-width:850px) {
+  :root {--rail:0px;--gutter:20px;--inset:18px;--gap:16px}
+  .sidebar {display:none}
+  .mobile-header {
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    background:var(--surface);padding:10px var(--gutter);
+  }
+  .mobile-header .circle {border:none;background:none}
+  main {padding-block:28px 48px}
+  .top {margin-bottom:24px}
+  .approval {flex-direction:column}
+  .duration {display:none}
+  .table-card .row-button span {max-width:24vw}
+  .filters {gap:12px}
+}
+@media(max-width:715px) {
+  .dashboard {grid-template-columns:minmax(0,1fr)}
+  .dashboard-column {display:contents}
+  .success-rate {order:0;min-height:155px}
+  .inventory-panel {order:1;min-height:245px}
+  .weekly {order:2;min-height:255px}
+  .system-status {order:3}
+  .storage-usage {order:4;min-height:320px}
+  .feed {order:5}
+  .dashboard {--graph-height:150px}
+  .score {justify-content:space-around;gap:20px}
+  .gauge {width:min(47%,148px)}
+  .gauge b {font-size:28px}
+  .score-legend {flex:initial}
+  .event {min-height:48px}
+  .panel .tabs button {padding:6px 10px;min-height:34px}
+  .feed .tabs {justify-content:space-between;gap:0}
+  .project-card {
+    grid-template-columns:1fr auto auto;gap:10px 8px;padding:14px 16px;
+    grid-template-areas:"title state arrow" "result recovery recovery" "runs runs runs";
+  }
+  .project-card .project-head {grid-area:title}
+  .project-card .badge {grid-area:state;align-self:center}
+  .project-card .icon-only {grid-area:arrow;width:23px}
+  .project-card .project-result {grid-area:result}
+  .project-card .recovery {grid-area:recovery;justify-self:end}
+  .project-card .run-inspector {grid-area:runs;align-self:stretch}
+  .runs {gap:3px}
+  .project-card .strip-value {left:50%;right:auto;transform:translate(-50%,-100%)}
+  .host-head small {width:100%}
+  .host-head {gap:8px 12px}
+  .chart-area {grid-template-columns:38px minmax(0,1fr)}
+  .ticks {margin-left:38px}
+  .check {gap:10px}
+  .check .badge {min-width:52px}
+  .uptime-rate {width:auto;text-align:right}
+  .table-card .row-button span {max-width:28vw}
+  .table-card :is(th,td):nth-last-child(2) {display:none}
+  .run-legend>div {gap:6px 13px}
+  .run-legend strong {width:100%}
+}
+@media(max-width:545px) {
+  :root {--gutter:15px;--inset:17px;--gap:14px}
+  .top {gap:6px;margin-bottom:19px}
+  .top h1 {font-size:22px;gap:6px}
+  .actions {gap:1px}
+  .demo {font-size:14px;gap:3px;padding:5px 4px}
+  .actions .icon-only {width:32px}
+  .top .add {padding:0;width:30px;height:30px;border-radius:50%}
+  .top .add span {display:none}
+  .top .add svg {width:18px;height:18px}
+  .filters {flex-wrap:wrap;font-size:var(--caption)}
+  .tabs {gap:3px}
+  .tabs button {font-size:14px;padding:7px 10px}
+  .table-card :is(th,td) {padding:12px 6px;font-size:14px}
+  .table-card :is(th,td):first-child {padding-left:12px}
+  .table-card :is(th,td):last-child {padding-right:12px}
+  .table-card :is(th,td):nth-child(2),.row-button>svg,.snapshot-id {display:none}
+  .row-button .snapshot-id,.snapshot-column {display:none}
+  .row-end {gap:3px}
+  .row-end svg {width:14px}
+  .table-card th:last-child {padding-right:29px}
+  .row-button .mobile-job {display:block}
+  .incident {flex-wrap:wrap;gap:10px;align-items:flex-start}
+  .incident>div {flex-basis:75%}
+  .incident .secondary {margin-left:28px}
+  .check {gap:9px;font-size:14px}
+  .check svg {display:none}
+  .check .badge {justify-content:flex-end}
+  figure figcaption {gap:7px 15px}
+  figure figcaption strong {width:100%}
+  .host-head .select {max-width:50%}
+  .dialog-body {padding:18px}
+  dialog header {margin-bottom:15px}
+  .form-grid,.choice {grid-template-columns:1fr;gap:10px}
+  input {font-size:16px}
+  .steps {margin-bottom:16px}
+  .steps li {font-size:var(--caption);gap:4px;white-space:normal}
+  .steps li:not(:last-child)::after {margin:0 5px}
+  .steps span {width:21px;height:21px}
+  .command {padding:11px}
+  .choice button {padding:10px 12px}
+  .callout {margin:14px 0;padding:11px}
+  footer {gap:8px}
+  .setup footer {margin-bottom:-4px}
+}
+@media(max-width:370px) {
+  :root {--gutter:11px;--inset:13px}
+  .demo svg,.top h1 svg {display:none}
+  .top h1 {font-size:20px}
+  .score {gap:12px}
+  .gauge b {font-size:23px}
+  .tabs button,.panel .tabs button {padding-inline:7px}
+  .badge {gap:4px}
+  .host-head {column-gap:8px}
+  .inventory time {white-space:nowrap}
+  .heading h2 {font-size:17px}
+  .project-card {padding:12px}
+  .project-head {gap:6px}
+  .project-head svg {width:18px}
+  .dialog-body {padding:14px}
+  .dialog-body .primary,.dialog-body .secondary {padding-inline:9px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {transition:none!important;animation:none!important}
+}

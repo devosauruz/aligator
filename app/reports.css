@@ -1,0 +1,89 @@
+/* Reports, inventory and incidents */
+.table-card,.list-card,.incidents {overflow:hidden}
+table {width:100%;text-align:left;border-collapse:collapse;font-size:var(--label)}
+th,td {padding:12px 14px;border-bottom:1px solid var(--line)}
+th {color:var(--muted);font-weight:500}
+td {color:var(--text);white-space:nowrap}
+th:first-child,td:first-child {padding-left:var(--inset)}
+th:last-child,td:last-child {padding-right:var(--inset);text-align:right}
+tbody tr:last-child td {border:0}
+tbody tr:hover,.inventory:hover {background:var(--raised)}
+.table-card tbody tr {cursor:pointer}
+.row-end {display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.row-end svg {color:var(--icon)}
+.table-card tbody tr:is(:hover,:focus-within) :is(.row-button,.row-end svg) {color:var(--accent)}
+.table-card tbody tr:focus-within {background:var(--raised)}
+.table-card .row-button:focus-visible {outline:none}
+.row-button {font-weight:600;gap:13px;color:var(--ink)}
+.row-button span {max-width:23vw;overflow:hidden;text-overflow:ellipsis}
+.row-button small {overflow:hidden;text-overflow:ellipsis}
+.row-button .snapshot-id {font-size:15px;color:var(--muted)}
+.table-card .badge {font-size:inherit}
+.row-button .mobile-job {display:none}
+tr:focus-within,.list-card button:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
+.load-more {display:flex;justify-content:center;gap:12px;align-items:center;margin-top:20px}
+.incident,.inventory,.check {
+  display:flex;align-items:center;gap:15px;width:100%;text-align:left;padding:17px var(--inset);font-size:var(--label);
+}
+.incident+.incident,.inventory+.inventory,.check+.check {border-top:1px solid var(--line)}
+.incident>div,.check strong {min-width:0;overflow-wrap:anywhere}
+.incident>div,.check-name {flex:1}
+.incident .link-button {margin-top:4px;text-align:left;overflow-wrap:anywhere}
+.incident .secondary {flex:none}
+.incident small,.check small {display:block;margin-top:2px}
+.incident p {margin-top:7px}
+.incident small span {margin-inline:3px}
+.marker {align-self:flex-start;display:flex;margin-top:2px}
+.check>svg {color:var(--plot)}
+.inventory>svg:last-child {color:var(--muted)}
+.vault-header,.inventory {
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.24fr) 1fr .86fr .8fr 18px;
+  align-items:center;gap:10px 16px;padding:17px var(--inset);
+}
+.vault-header {font-size:var(--caption);color:var(--muted);border-bottom:1px solid var(--line);padding-block:13px}
+.inventory .vault-project {display:flex;align-items:center;gap:12px}
+.vault-project>span {min-width:0}
+.inventory .volume>small {display:flex;gap:1px 6px;flex-wrap:wrap}
+.vault-share {white-space:nowrap}
+@media(min-width:931px){
+  .vault-share:before {content:"·";margin-right:6px}
+}
+.inventory>span:nth-child(n+4),.vault-header>span:nth-child(n+4) {text-align:right}
+.vault-label {position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}
+.inventory:is(:focus-visible,[data-focus-visible]) {outline-offset:-3px}
+@media(max-width:930px){
+  .vault-header {display:none}
+  .inventory {
+    grid-template-columns:1fr 1fr;align-items:start;position:relative;
+    grid-template-areas:"project project" "bytes scope" "total free";gap:14px;
+  }
+  .inventory .vault-project {grid-area:project;padding:0 28px 12px 0;border-bottom:1px solid var(--line)}
+  .inventory .volume {grid-area:bytes}
+  .inventory .vault-scope {grid-area:scope}
+  .inventory>span:nth-child(n+4) {text-align:left}
+  .inventory>svg:last-child {position:absolute;top:28px;right:var(--inset)}
+  .vault-label {position:static;display:block;clip-path:none;width:auto;height:auto;white-space:normal;font-size:var(--caption);color:var(--muted);margin-bottom:2px}
+}
+
+/* Agent monitoring */
+.host-head {justify-content:flex-start;margin-bottom:18px;flex-wrap:wrap;font-size:var(--label)}
+.host-head>span {overflow-wrap:anywhere}
+.host-head small {margin-left:auto}
+.host-head .select {max-width:55%}
+.chart {padding:var(--inset)}
+.chart-area {display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center}
+.plot {position:relative;height:208px}
+.plot svg {overflow:visible}
+.axis,.ticks {display:flex;justify-content:space-between;color:var(--muted);font-size:var(--axis)}
+.axis {flex-direction:column;height:227px}
+.ticks {margin-left:46px}
+figure figcaption {display:flex;align-items:center;gap:21px;flex-wrap:wrap;font-size:var(--label);margin-bottom:19px}
+figure figcaption strong {margin-right:auto;font-weight:500}
+figure figcaption>span:before {content:"";display:inline-block;width:18px;border-top:3px solid var(--plot);margin:0 6px 4px 0}
+figure figcaption>span+span:before {border-top:3px dashed var(--mint)}
+.cursor {position:absolute;top:0;bottom:0;width:1px;background:var(--muted)}
+.cursor i {width:11px;height:11px;border-radius:50%;background:var(--plot);border:2px solid var(--surface);position:absolute;left:-5px;transform:translateY(50%)}
+.cursor .memory {background:var(--mint)}
+.check-name {min-width:0;overflow-wrap:anywhere}
+.uptime-rate {width:170px;font-size:var(--label)}
+.check .badge {min-width:78px}

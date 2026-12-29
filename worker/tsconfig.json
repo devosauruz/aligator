@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "noEmit": true, "strict": true, "target": "es2023", "lib": ["es2023"],
+    "module": "esnext", "moduleResolution": "bundler", "skipLibCheck": true,
+    "types": ["@cloudflare/workers-types"]
+  },
+  "include": ["*.ts", "../functions/**/*.ts"]
+}
